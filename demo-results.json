@@ -1,0 +1,141 @@
+[
+  {
+    "scenario": "normal",
+    "features": {
+      "vib_mean": 1.127,
+      "vib_rms": 1.131,
+      "vib_peak": 1.383,
+      "temp_slope": 0.0051,
+      "temp_last": 63.9,
+      "current_ripple": 0.227,
+      "rpm_stability": 4.66,
+      "load_mean": 0.596
+    },
+    "health_score": 100,
+    "fault_probability": 0.0,
+    "risk_points": 0,
+    "level": "Normal",
+    "top_signals": [],
+    "contributions": [],
+    "explanation": "No scoring rule fired in this window.",
+    "advice": "Stay on the planned maintenance schedule."
+  },
+  {
+    "scenario": "bearing_wear",
+    "features": {
+      "vib_mean": 4.322,
+      "vib_rms": 4.343,
+      "vib_peak": 5.801,
+      "temp_slope": 0.0651,
+      "temp_last": 71.04,
+      "current_ripple": 0.227,
+      "rpm_stability": 4.66,
+      "load_mean": 0.596
+    },
+    "health_score": 38,
+    "fault_probability": 0.62,
+    "risk_points": 62,
+    "level": "Intervene",
+    "top_signals": [
+      "vibration RMS high",
+      "vibration peak",
+      "temperature slope"
+    ],
+    "contributions": [
+      {
+        "signal": "vibration RMS high",
+        "points": 35,
+        "detail": "RMS 4.343 > 2.000",
+        "family": "vibration"
+      },
+      {
+        "signal": "vibration peak",
+        "points": 15,
+        "detail": "peak 5.801 > 3.500",
+        "family": "vibration"
+      },
+      {
+        "signal": "temperature slope",
+        "points": 12,
+        "detail": "slope 0.0651 C/sample > 0.0500",
+        "family": "temperature"
+      }
+    ],
+    "explanation": "vibration RMS high (+35: RMS 4.343 > 2.000); vibration peak (+15: peak 5.801 > 3.500); temperature slope (+12: slope 0.0651 C/sample > 0.0500)",
+    "advice": "Reduce load, inspect the bearings and mounts, and schedule a controlled stop."
+  },
+  {
+    "scenario": "imbalance",
+    "features": {
+      "vib_mean": 2.174,
+      "vib_rms": 2.233,
+      "vib_peak": 2.925,
+      "temp_slope": 0.0051,
+      "temp_last": 63.9,
+      "current_ripple": 0.227,
+      "rpm_stability": 13.27,
+      "load_mean": 0.596
+    },
+    "health_score": 50,
+    "fault_probability": 0.5,
+    "risk_points": 50,
+    "level": "Intervene",
+    "top_signals": [
+      "vibration RMS high",
+      "speed unstable"
+    ],
+    "contributions": [
+      {
+        "signal": "vibration RMS high",
+        "points": 35,
+        "detail": "RMS 2.233 > 2.000",
+        "family": "vibration"
+      },
+      {
+        "signal": "speed unstable",
+        "points": 15,
+        "detail": "RPM spread 13.27 > 10.00",
+        "family": "speed"
+      }
+    ],
+    "explanation": "vibration RMS high (+35: RMS 2.233 > 2.000); speed unstable (+15: RPM spread 13.27 > 10.00)",
+    "advice": "Reduce load, inspect balance and coupling alignment, and schedule a controlled stop."
+  },
+  {
+    "scenario": "overheating",
+    "features": {
+      "vib_mean": 1.127,
+      "vib_rms": 1.131,
+      "vib_peak": 1.383,
+      "temp_slope": 0.2251,
+      "temp_last": 90.08,
+      "current_ripple": 0.561,
+      "rpm_stability": 4.66,
+      "load_mean": 0.596
+    },
+    "health_score": 50,
+    "fault_probability": 0.5,
+    "risk_points": 50,
+    "level": "Intervene",
+    "top_signals": [
+      "temperature rising fast",
+      "temperature critical"
+    ],
+    "contributions": [
+      {
+        "signal": "temperature rising fast",
+        "points": 30,
+        "detail": "slope 0.2251 C/sample > 0.1500",
+        "family": "temperature"
+      },
+      {
+        "signal": "temperature critical",
+        "points": 20,
+        "detail": "last temperature 90.08 C > 85.00 C",
+        "family": "temperature"
+      }
+    ],
+    "explanation": "temperature rising fast (+30: slope 0.2251 C/sample > 0.1500); temperature critical (+20: last temperature 90.08 C > 85.00 C)",
+    "advice": "Reduce load now, check cooling and airflow, and schedule a stop before the next run."
+  }
+]
